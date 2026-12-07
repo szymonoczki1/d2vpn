@@ -1,6 +1,7 @@
 # d2vpn
 
-Network traffic control and macro automation for Destiny 2, on Windows.
+Network traffic interception and shaping for Windows, built and measured against Destiny 2's live
+traffic. Includes an input macro for loadout automation.
 
 It intercepts UDP and TCP traffic on specific port groups through the
 [WinDivert](https://reqrypt.org/windivert.html) kernel driver, and lets you hold, delay or reset
@@ -42,7 +43,7 @@ limiter first.
 
 | Module | Port | What holding it does |
 |---|---|---|
-| `3074-ul` / `3074-dl` | UDP 3074 | Peer traffic, one direction at a time. Uplink: your actions stop reaching other players. Downlink: the world stops updating for you. |
+| `3074-ul` / `3074-dl` | UDP 3074 | Peer traffic, one direction at a time. Uplink: outbound packets are withheld, so other players stop receiving your actions until release. Downlink: inbound packets are withheld, so the world stops updating for you. |
 | `3074-ul-slow` / `3074-dl-slow` | UDP 3074 | Rate-caps instead of blocking - one packet per peer per interval. |
 | `27k-ul` / `27k-dl` | UDP 27015-27200 | The same for player traffic. |
 | `30k` / `30k-slow` | TCP 30000-30009 | The instance server connection. |
@@ -156,7 +157,3 @@ sequence are all testable without a network or a game.
 ## Licence
 
 MIT - see [LICENSE](LICENSE).
-
-This is an independent project. It is not affiliated with or endorsed by Bungie, and Destiny 2 is
-their trademark. It modifies network traffic to and from your own machine; what that is used for,
-and whether it is within the terms you have agreed to, is your decision.
